@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memon Aynul Arifbhai - Creative Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --secondary-gradient: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            --accent-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --dark-gradient: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #2d1b69 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-dark: rgba(255, 255, 255, 0.05);
+            --text-light: #ffffff;
+            --text-dark: #1a1a1a;
+            --shadow-glow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            --shadow-intense: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background: var(--dark-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-intense);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid transparent;
+            background: var(--primary-gradient);
+            padding: 5px;
+            margin: 0 auto 30px auto;
+            display: block;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.5s ease;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: var(--shadow-glow); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 32px rgba(102, 126, 234, 0.5); }
+        }
+        
+        .name {
+            font-size: 4em;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .title {
+            font-size: 1.4em;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.9);
+            background: var(--glass-dark);
+            padding: 15px 25px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: var(--glass);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* AI Assistant */
+        .ai-assistant {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-intense);
+        }
+        
+        .ai-assistant::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .ai-chat {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.9);
+            color: var(--text-dark);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .chat-button {
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .chat-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+        }
+        
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow-intense);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        
+        .section h2 {
+            color: transparent;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            font-weight: 800;
+        }
+        
+        /* Achievements */
+        .achievement {
+            background: linear-gradient(135deg, var(--glass), rgba(102, 126, 234, 0.1));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .achievement:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.1));
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .skill-item {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .skill-item:hover::before {
+            left: 100%;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* Projects */
+        .project-item {
+            background: linear-gradient(135deg, var(--glass), rgba(240, 147, 251, 0.1));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .project-item:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(240, 147, 251, 0.15));
+            box-shadow: 0 20px 40px rgba(240, 147, 251, 0.2);
+        }
+        
+        .project-item h3 {
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+        
+        .project-item p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        /* Specializations */
+        .specialization-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .specialization-item {
+            margin: 15px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--glass-dark), rgba(79, 172, 254, 0.1));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .specialization-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .specialization-item:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .specialization-item:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(255,255,255,0.1));
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: grid;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+        
+        .form-input {
+            padding: 15px 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .chat-response {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .name {
+                font-size: 2.5em;
+            }
+            
+            .hero {
+                padding: 40px 30px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-gradient);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header class="hero">
+            <img src="https://i.ibb.co/35Szc0M5/Whats-App-Image-2025-08-04-at-02-27-07-357ab634.jpg" alt="Memon Aynul Arifbhai" class="profile-photo" onerror="this.style.display='none'">
+            <h1 class="name">Memon Aynul Arifbhai</h1>
+            <p class="title">Creative Developer • AI Innovator • Digital Architect</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <a href="mailto:memonaynul2403@gmail.com" style="color: inherit; text-decoration: none;">memonaynul2403@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>🎓</span>
+                    <span>Gujarat Technological University (2025-2029)</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Gujarat, India</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="ai-assistant">
+            <h2>🤖 AI-Powered Assistant</h2>
+            <p>Curious about my journey, skills, or projects? Let my intelligent assistant guide you through my expertise!</p>
+            <div class="ai-chat">
+                <input type="text" class="chat-input" placeholder="Ask me anything about Memon Aynul's innovative work..." id="chatInput">
+                <button class="chat-button" onclick="askAI()">🚀 Ask AI</button>
+                <div class="chat-response" id="chatResponse"></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="section">
+                    <h2>🏆 Achievements</h2>
+                    <div class="achievement">
+                        <strong>🥇 India Level Champion</strong> - 1st Rank Winner in National Quiz Competition
+                    </div>
+                    <div class="achievement">
+                        <strong>🌟 Elite Performer</strong> - 10th Rank in Odoo Quiz (25,000+ participants worldwide)
+                    </div>
+                    <div class="achievement">
+                        <strong>🚀 Innovation Award</strong> - Science Fair Winner for Chandrayaan 3 Module Project
+                    </div>
+                    <div class="achievement">
+                        <strong>👨‍🏫 Mentor Extraordinaire</strong> - Guided 250+ students to coding success
+                    </div>
+                    <div class="achievement">
+                        <strong>🌟 Google Ambassador</strong> - Student Community Leadership Excellence
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>💎 Core Expertise</h2>
+                    <div class="skills-grid">
+                        <div class="skill-item">Python Mastery</div>
+                        <div class="skill-item">Full Stack Magic</div>
+                        <div class="skill-item">MEAN Stack Pro</div>
+                        <div class="skill-item">UI/UX Artistry</div>
+                        <div class="skill-item">Cyber Security</div>
+                        <div class="skill-item">Digital Marketing</div>
+                        <div class="skill-item">AI Operations</div>
+                        <div class="skill-item">AI Tool Creation</div>
+                        <div class="skill-item">Java Excellence</div>
+                        <div class="skill-item">Excel Wizardry</div>
+                        <div class="skill-item">Data Analytics</div>
+                        <div class="skill-item">Motion Design</div>
+                        <div class="skill-item">Web Innovation</div>
+                        <div class="skill-item">JavaScript Ninja</div>
+                        <div class="skill-item">Angular Framework</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>🚀 Signature Projects</h2>
+                    <div class="project-item">
+                        <h3>🩺 AI Doctor - Smart Health Analyzer</h3>
+                        <p>Revolutionary medical diagnosis software leveraging advanced AI algorithms to analyze patient symptoms and deliver instant, accurate health insights. This intelligent system processes medical data in real-time, providing preliminary diagnosis and health recommendations within seconds.</p>
+                        <div class="project-tags">
+                            <span class="tag">AI/ML</span>
+                            <span class="tag">Healthcare Tech</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Medical AI</span>
+                            <span class="tag">Real-time Analysis</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h3>📚 NEET/JEE Success Platform</h3>
+                        <p>Comprehensive educational ecosystem designed to empower competitive exam aspirants. Features intelligent study planning, adaptive practice tests, performance analytics, and personalized learning pathways to maximize exam success rates.</p>
+                        <div class="project-tags">
+                            <span class="tag">EdTech</span>
+                            <span class="tag">Full Stack</span>
+                            <span class="tag">Analytics</span>
+                            <span class="tag">Student Success</span>
+                            <span class="tag">Adaptive Learning</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h3>🕌 Islamic Knowledge Hub</h3>
+                        <p>Interactive Islamic education platform crafted for children and families. Combines authentic Islamic teachings with modern technology, featuring engaging learning modules, Quran recitation, Islamic history, and moral guidance in a beautiful, child-friendly interface.</p>
+                        <div class="project-tags">
+                            <span class="tag">Educational App</span>
+                            <span class="tag">Islamic Studies</span>
+                            <span class="tag">Child UX</span>
+                            <span class="tag">Mobile Dev</span>
+                            <span class="tag">Cultural Tech</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="section">
+                    <h2>✨ About Me</h2>
+                    <p>I'm a visionary Information Technology student at Gujarat Technological University, passionate about crafting digital solutions that transform lives. With a unique blend of technical mastery and creative innovation, I specialize in developing cutting-edge AI applications and full-stack solutions.</p>
+                    <p>As a mentor who has guided 250+ students to coding success, I believe in the power of knowledge sharing and community building. My expertise in AI-powered data analysis allows me to complete complex analytical tasks in just 4 minutes, demonstrating the perfect fusion of human creativity and artificial intelligence.</p>
+                </section>
+
+                <section class="section">
+                    <h2>🎯 Specializations</h2>
+                    <ul class="specialization-list">
+                        <li class="specialization-item">
+                            <strong>🐍 Python Virtuoso:</strong> Advanced programming excellence with certified expertise in AI/ML development
+                        </li>
+                        <li class="specialization-item">
+                            <strong>🌐 Full Stack Architect:</strong> End-to-end web application development with modern frameworks
+                        </li>
+                        <li class="specialization-item">
+                            <strong>🧠 AI Data Scientist:</strong> Lightning-fast analysis using cutting-edge AI tools (4-minute capability)
+                        </li>
+                        <li class="specialization-item">
+                            <strong>🎨 UI/UX Designer:</strong> Creating intuitive, beautiful user experiences that captivate
+                        </li>
+                        <li class="specialization-item">
+                            <strong>🔒 Cyber Security Expert:</strong> Security-first development with robust protection strategies
+                        </li>
+                        <li class="specialization-item">
+                            <strong>🤖 AI Innovation Lead:</strong> Building next-generation AI tools and intelligent systems
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>📬 Let's Connect</h2>
+                    <p>Ready to collaborate on revolutionary projects? Let's build something extraordinary together!</p>
+                    <form class="contact-form" onsubmit="sendEmail(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Project Subject *</label>
+                            <input type="text" id="subject" class="form-input" placeholder="What's your project about?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" class="form-input form-textarea" placeholder="Tell me about your vision, project requirements, or collaboration ideas..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">🚀 Launch Message</button>
+                    </form>
+                    <p style="margin-top: 20px; text-align: center; color: rgba(255,255,255,0.7);">
+                        Direct contact: <a href="mailto:memonaynul2403@gmail.com" style="color: #4facfe; text-decoration: none;">memonaynul2403@gmail.com</a>
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // AI Assistant functionality
+        function askAI() {
+            const input = document.getElementById('chatInput');
+            const response = document.getElementById('chatResponse');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            let aiResponse = '';
+            const lowerQuestion = question.toLowerCase();
+            
+            if (lowerQuestion.includes('python') || lowerQuestion.includes('programming')) {
+                aiResponse = "🐍 Memon Aynul is a Python virtuoso with advanced programming expertise and official certification. He excels in AI/ML development, data analysis, automation, and web development using cutting-edge Python frameworks. His code is both elegant and efficient!";
+            } else if (lowerQuestion.includes('projects') || lowerQuestion.includes('ai doctor') || lowerQuestion.includes('neet') || lowerQuestion.includes('islamic')) {
+                aiResponse = "🚀 Memon Aynul has created three revolutionary projects: 1) **AI Doctor** - A smart health analyzer providing instant medical insights, 2) **NEET/JEE Success Platform** - Comprehensive educational ecosystem for competitive exams, and 3) **Islamic Knowledge Hub** - Interactive Islamic education platform for children. Each project showcases his innovation and technical mastery!";
+            } else if (lowerQuestion.includes('experience') || lowerQuestion.includes('mentor')) {
+                aiResponse = "👨‍🏫 As an exceptional mentor, Memon Aynul has guided 250+ students to coding success! He's also won multiple prestigious competitions including 1st rank in India-level quiz and 10th rank in Odoo quiz (among 25k+ participants). His leadership as a Google Student Ambassador demonstrates his community impact.";
+            } else if (lowerQuestion.includes('skills') || lowerQuestion.includes('technology')) {
+                aiResponse = "💎 His expertise spans Full Stack Development, MEAN Stack, Python mastery, JavaScript, UI/UX Design, Cyber Security, AI Operations, Data Analysis, and Digital Marketing. He can complete complex data analysis in just 4 minutes using advanced AI tools - that's the power of human creativity meets artificial intelligence!";
+            } else if (lowerQuestion.includes('ai') || lowerQuestion.includes('artificial intelligence')) {
+                aiResponse = "🤖 Memon Aynul is an AI innovation leader specializing in AI operations, tool development, and lightning-fast data analysis. His AI Doctor project demonstrates his ability to create intelligent systems that solve real-world problems. He's at the forefront of the AI revolution!";
+            } else if (lowerQuestion.includes('education') || lowerQuestion.includes('university')) {
+                aiResponse = "🎓 He's pursuing Information Technology at Gujarat Technological University (2025-2029 batch) and serves as a Google Student Ambassador, combining academic excellence with community leadership and innovation.";
+            } else if (lowerQuestion.includes('contact') || lowerQuestion.includes('hire') || lowerQuestion.includes('collaborate')) {
+                aiResponse = "📬 Ready to collaborate? Reach Memon Aynul at memonaynul2403@gmail.com or use the contact form below. He's available for innovative projects, mentoring opportunities, AI development, full-stack solutions, and cutting-edge collaborations. Let's build something extraordinary together!";
+            } else {
+                aiResponse = "✨ Memon Aynul is a visionary developer, AI innovator, and digital architect! With expertise in Full Stack Development, Python mastery, AI operations, and 250+ students mentored, he's creating the future of technology. Ask me about his projects, skills, achievements, or how to collaborate with this rising tech star!";
+            }
+            
+            response.innerHTML = aiResponse;
+            response.style.display = 'block';
+            input.value = '';
+        }
+        
+        function sendEmail(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:memonaynul2403@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show confirmation
+            alert('🚀 Email client launched! Your message is ready to send.');
+            
+            // Reset form
+            event.target.reset();
+        }
+        
+        // Add Enter key support for AI chat
+        document.getElementById('chatInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                askAI();
+            }
+        });
+        
+        // Initialize particles when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+        });
+        
+        // Add smooth scrolling and interaction effects
+        document.addEventListener('mousemove', function(e) {
+            const particles = document.querySelectorAll('.particle');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            particles.forEach((particle, index) => {
+                const speed = (index % 5 + 1) * 0.5;
+                const newX = parseFloat(particle.style.left) + (x - 0.5) * speed;
+                const newY = parseFloat(particle.style.top) + (y - 0.5) * speed;
+                
+                particle.style.left = Math.max(0, Math.min(100, newX)) + '%';
+                particle.style.top = Math.max(0, Math.min(100, newY)) + '%';
+            });
+        });
+        
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all sections for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(50px)';
+                section.style.transition = 'all 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
